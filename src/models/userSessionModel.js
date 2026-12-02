@@ -68,7 +68,7 @@ export async function rotateUserSessionToken({
             last_used_at = NOW(),
             expires_at = $2
         WHERE session_id = $3
-            AND refresh_token_hash = $4,
+            AND refresh_token_hash = $4
             AND revoked_at IS NULL
             AND expires_at > NOW()
         RETURNING session_id, user_id
@@ -95,7 +95,7 @@ export async function revokeUserSession(
             AND revoked_at IS NULL
         RETURNING session_id
     `;
-    const rows = await connection.query(sql, [
+    const { rows } = await connection.query(sql, [
         sessionId, reason
     ]);
     return rows[0] || null;
@@ -114,7 +114,7 @@ export async function revokeAllUserSessions(
             AND revoked_at IS NULL
         RETURNING session_id
     `;
-    const rows = await connection.query(sql, [
+    const { rows } = await connection.query(sql, [
         userId, reason
     ]);
     return rows;

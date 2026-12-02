@@ -4,7 +4,8 @@ import {
     findDepartmentById,
     updateDepartmentById,
     activateDepartmentById,
-    deactivateDepartmentById
+    deactivateDepartmentById,
+    findActiveDepartment
 } from "../models/deptModel.js";
 
 import { findUserByDeptId } from "../models/userModel.js";
@@ -126,7 +127,6 @@ export async function updateDepartment(req, res, next) {
         const {
             departmentName,
             description,
-            isActive,
         } = req.body;
 
         if (!departmentName) {
@@ -141,7 +141,6 @@ export async function updateDepartment(req, res, next) {
             {
                 departmentName,
                 description,
-                isActive,
                 updatedBy: req.user.userId
             }
         );
@@ -204,6 +203,21 @@ export async function activateDepartment(req, res, next) {
             message: "Department activated successfully",
         });
     } catch (error) {
+        next(error);
+    }
+}
+
+export async function getActiveDepartment(_req, res, next) {
+    try {
+        const departments = await findActiveDepartment();
+        
+        return res.status(200).json({
+            success: true,
+            message: "Active depts retrieved successfully",
+            data: departments
+        });
+    } catch (error) {
+        console.error("Get active dept error:", error);
         next(error);
     }
 }

@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { generateCertNos, generateCertVerify } from "../utils/certGenerator.js";
 
 export async function createCert(
     userProgressId,
@@ -51,7 +52,7 @@ export async function findCertById(
 }
 
 export async function findCertByNumber(
-    {certNumber}, connection = pool
+    certNumber, connection = pool
 ) {
     const sql = `
         SELECT *
@@ -103,4 +104,53 @@ export async function revokeCert(
     const { rows } = await connection.query(sql, values);
 
     return rows[0];
+}
+
+export async function issuedCertCmplProgress(
+    userProgressId, connection = pool
+) {
+    const certNumber = generateCertNos();
+    const certVerification = generateCertVerify();
+
+    const sql = `
+        INSERT INTO certificates (
+            user_progress_id,
+            cert_number,
+            cert_verification,
+            issue_at
+        )
+        SELECT
+            user_progress_id,
+            $2, 
+            $3, 
+            NOW()
+        FROM user_progress
+        WHERE user_progress_id = $1
+            AND status = "completed"
+            AND completed_at IS NOT NULL
+
+        ON CONFLICT (user_progress_id)
+        WHERE is_revoked = false
+        DO NOTHING
+
+        RETURNING*;
+    `;
+    const values = [
+        userProgressId,
+        certNumber,
+        certVerification
+    ];
+    const { rows } = await connection.query(sql, values);
+
+    // Return newl issued certs
+    const existing = await connection.query(
+        `SELECT *
+        FROM certificates
+        WHERE user_progress_id = $1
+            AND is_revoked = false
+        ORDER BY issued_at DESC
+        LIMIT 1`,
+        [userProgressId]
+    );
+    return existing.rows[0] || null
 }

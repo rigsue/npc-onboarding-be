@@ -1,5 +1,6 @@
 node_modules
 .env
+app.json
 old/
 trace-punycode.cjs.disabled
 

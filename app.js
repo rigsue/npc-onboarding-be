@@ -28,15 +28,11 @@ import path from "path";
 const app = exprs();
 const corsOPtions = {
     origin: [
-        'http://localhost:3002',
-        'http://localhost:4002',
         'http://localhost:5173',
         'http://192.168.63.137:5173',
         'http://192.168.1.180:5173',
         'http://192.168.1.181:5173',
-        'http://192.168.1.185:5173',
-        'http://10.176.70.217:5173',
-        'http://10.110.198.217:5173',
+        'http://192.168.1.187:5173',
         'http://192.168.0.52:5173',
     ],
     credentials: true,

@@ -42,6 +42,7 @@ router.put(
     upload.array("files", 1), 
     updateMatById
 );
+
 router.patch("/:learnMatId/status", verifyToken, verifyAdminOrSuperadmin, updateMatStat);
 
 export default router;
