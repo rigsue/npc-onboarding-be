@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 
+// create department 
 export async function makeDepartment(department, connection = pool) {
     const sql = `
     INSERT INTO departments (
@@ -32,6 +33,7 @@ export async function makeDepartment(department, connection = pool) {
     return rows[0];
 }
 
+// find all dept
 export async function findAllDepartments(connection = pool) {
     const sql = `
     SELECT
@@ -51,6 +53,7 @@ export async function findAllDepartments(connection = pool) {
     return rows;
 }
 
+// find dept by id
 export async function findDepartmentById(
     departmentId, connection = pool
 ) {
@@ -74,6 +77,24 @@ export async function findDepartmentById(
     return rows [0];
 };
 
+// find active dept 
+export async function findActiveDepartment(connection = pool) {
+    const sql = `
+    SELECT
+        department_id,
+        department_name,
+        description,
+        is_active
+    FROM departments
+    WHERE is_active = true
+    ORDER BY department_id;
+    `;
+    const { rows } = await connection.query(sql);
+
+    return rows;
+}
+
+// update dept by id
 export async function updateDepartmentById(
     departmentId, department, connection = pool
 ) {
@@ -105,6 +126,7 @@ export async function updateDepartmentById(
     return rows [0];
 };
 
+// deactivate dept by id 
 export async function deactivateDepartmentById(
     departmentId, updatedBy, connection = pool
 ) {
@@ -131,6 +153,7 @@ export async function deactivateDepartmentById(
     return rows [0];
 }
 
+// activate dept by id 
 export async function activateDepartmentById(
     departmentId, updatedBy, connection = pool
 ) {

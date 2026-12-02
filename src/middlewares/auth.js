@@ -153,7 +153,7 @@ export async function verifyToken(req, res, next) {
         });
     }
 //  -   -   verify super admin    -   -
-    export function verifySuperAdmin(req, res, next) {
+/*     export function verifySuperAdmin(req, res, next) {
         if(!req.user) {
             return res.status(403).json({
                 auth: "Failed",
@@ -161,7 +161,7 @@ export async function verifyToken(req, res, next) {
             });
         }
         
-        if (req.user.roleName === "Super admin") {
+        if (req.user.role_name === "Super admin") {
             return next();
             
         } 
@@ -169,7 +169,30 @@ export async function verifyToken(req, res, next) {
             auth: "Failed",
             message: "Action Forbidden. Not a Super Admin Accouuunt"
         });
+    } */
+   export function verifySuperAdmin(req, res, next) {
+    console.log("Authorization check:", {
+        userId: req.user?.userId,
+        roleName: req.user?.roleName,
+        sessionId: req.user?.sessionId
+    });
+
+    if (!req.user) {
+        return res.status(403).json({
+            auth: "Failed",
+            message: "Authentication required"
+        });
     }
+
+    if (req.user.roleName === "Super admin") {
+        return next();
+    }
+
+    return res.status(403).json({
+        auth: "Failed",
+        message: "Action Forbidden. Not a Super Admin Account"
+    });
+}
 
     // Verify admin or superadmin
     export async function verifyAdminOrSuperadmin(req, res, next) {

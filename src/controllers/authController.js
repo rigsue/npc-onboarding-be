@@ -109,13 +109,3 @@ export async function login(req, res, next) {
     } catch (err) {
         next(err);
 }}
-
-export async function logout(_req, res, next) {
-   try { 
-        return res.status(200).json({
-            message: "Logout successful"
-        });
-    } catch (error) {
-        next(error);
-    }
-}

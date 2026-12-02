@@ -7,7 +7,8 @@ import {
     updateDepartment,
     activateDepartment,
     deactivateDepartment,
-    getDeptUsers
+    getDeptUsers,
+    getActiveDepartment
 } from "../controllers/deptController.js";
 
 import { 
@@ -16,7 +17,8 @@ import {
  } from "../middlewares/auth.js";
 
  const router = Router();
-
+ 
+ router.get("/get-active-departments", verifyToken, getActiveDepartment);
  router.post("/create-department", verifyToken, verifySuperAdmin, createDepartment);
  router.get("/get-departments", verifyToken, verifySuperAdmin, getAllDepartments);
  router.get("/:departmentId/users", verifyToken, verifySuperAdmin, getDeptUsers);
@@ -24,5 +26,5 @@ import {
  router.put("/:departmentId", verifyToken, verifySuperAdmin, updateDepartment);
  router.patch("/:departmentId/activate", verifyToken, verifySuperAdmin, activateDepartment);
  router.patch("/:departmentId/deactivate", verifyToken, verifySuperAdmin, deactivateDepartment);
-
+ 
  export default router;

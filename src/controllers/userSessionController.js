@@ -78,7 +78,7 @@ export async function refreshSession(req, res, next) {
     // Load latest user info
         const user = await findUserById(activeSession.user_id);
 
-        if (!user) {
+        if (!user || !user.is_active) {
             await revokeUserSession(
                 activeSession.session_id, "User account no longer exist"
             );
@@ -128,15 +128,15 @@ export async function refreshSession(req, res, next) {
 //  Logout Current Session
 export async function logoutSession(req, res, next) {
     try {
-        const userId = req.user.userId;
+        const { sessionId} = req.user;
 
-        await revokeAllUserSessions(
-            userId, "User logged out from all devices"
+        await revokeUserSession(
+            sessionId, "User logged out"
         );
         clearRefreshCookie(res);
 
         return res.status(200).json({
-            message: "All sessions revoked successfully"
+            message: "Sessions logged out successfully"
         });
     } catch (error) {
         next (error);

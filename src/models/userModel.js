@@ -135,6 +135,8 @@ export async function findUserById(userId, connection = pool) {
         u.employee_number,
         u.position,
         u.about_me,
+        r.role_id,
+        r.role_name,
         u.created_at,
         u.updated_at,
         u.created_by,
@@ -142,6 +144,10 @@ export async function findUserById(userId, connection = pool) {
     FROM users u
     INNER JOIN departments d
         ON u.department_id = d.department_id
+    INNER JOIN user_roles ur
+        ON u.user_id = ur.user_id
+    INNER JOIN roles r
+        ON ur.role_id = r.role_id
     WHERE u.user_id = $1;
     `;
 
